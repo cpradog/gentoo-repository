@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<upstream>
+		<remote-id type="sourcehut">~whynothugo/pimsync</remote-id>
+		<doc>https://pimsync.whynothugo.nl</doc>
+	</upstream>
+</pkgmetadata>
