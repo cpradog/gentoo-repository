@@ -1,0 +1,24 @@
+Read the interwiki map from a file named by WIKITEXTPROCESSOR_INTERWIKI_MAP,
+so that dictionaries can be built inside Portage's network sandbox.
+
+--- a/src/wikitextprocessor/interwiki.py
++++ b/src/wikitextprocessor/interwiki.py
+@@ -5,10 +5,18 @@
+
+
+ def get_interwiki_data(wtp: "Wtp") -> list[dict[str, Union[str, bool]]]:
++    import json
++    import os
++
+     import requests
+
+     from .wikidata import get_user_agent
+
++    # A saved siteinfo response, for builds without network access.
++    if map_file := os.environ.get("WIKITEXTPROCESSOR_INTERWIKI_MAP"):
++        with open(map_file, encoding="utf-8") as f:
++            return json.load(f).get("query", {}).get("interwikimap", [])
++
+     r = requests.get(
+         f"https://{wtp.lang_code}.{wtp.project}.org/w/api.php",
+         params={  # type: ignore
