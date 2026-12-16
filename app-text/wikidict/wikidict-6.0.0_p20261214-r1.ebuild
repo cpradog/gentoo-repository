@@ -37,3 +37,7 @@ RDEPEND="
 	dev-python/ziamath[${PYTHON_USEDEP}]
 	media-gfx/scour[${PYTHON_USEDEP}]
 "
+
+PATCHES=(
+	"${FILESDIR}/${P}-dictorg-headword.patch"
+)

@@ -1,0 +1,15 @@
+Start each dict.org entry with its word. Inflected forms point to their
+lemma's entry, and without the word a lookup cannot tell which lemma it shows.
+
+--- a/wikidict/converters/dictorg.py
++++ b/wikidict/converters/dictorg.py
+@@ -84,7 +84,8 @@
+         self.set_long_info(self.description_full("\n"))
+
+     def render_word(self, template: Template, **kwargs: Any) -> str:
+-        rendered = super().render_word(template, **kwargs).strip().encode("utf-8") + b"\n"
++        definition = super().render_word(template, **kwargs).strip()
++        rendered = f"{kwargs['word']}\n{definition}\n".encode()
+         offset = self.dict_file_h.tell()
+         size = self.dict_file_h.write(rendered)
+         self.index_entries.append((kwargs["word"], offset, size))
